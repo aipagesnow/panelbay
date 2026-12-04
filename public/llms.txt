@@ -7,7 +7,7 @@ Panel Bay is a UK fence tally for one run. The tally runs in the browser, with n
 ## Main pages
 
 - [Home](https://www.panelbay.co.uk/): fence tally
-- [Height](https://www.panelbay.co.uk/height/): where to read fence height rules
+- [Height](https://www.panelbay.co.uk/height/): 6ft fence panel sizes, total fence height, and where to read the height rules
 
 ## About
 

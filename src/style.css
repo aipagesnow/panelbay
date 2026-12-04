@@ -673,6 +673,9 @@ input:not([type]),
   text-underline-offset: 0.16em;
   text-decoration-color: var(--tape);
 }
+.guide .links {
+  padding-left: 0;
+}
 .checked {
   font-size: 0.92rem;
   color: var(--dim);
