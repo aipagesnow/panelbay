@@ -31,18 +31,18 @@ describe("public pages", () => {
     expect(names).toContain("/height/index.html");
     expect(names).toContain("/privacy/index.html");
     expect(names).toContain("/contact/index.html");
+    expect(names).toContain("/about/index.html");
     expect(names).toContain("/closeboard/index.html");
     expect(names).toContain("/fence-cost/index.html");
   });
 
   it("stay in this brand's voice", () => {
+    // Aivora and affiliate names are allowed on the About page only.
     const banned = [
       /TODO/,
       /FIXME/,
       /TBD/,
       /lorem ipsum/i,
-      /Aivora/i,
-      /amazon/i,
       /Wickes/i,
       /B&Q/i,
       /coming soon/i,
@@ -57,6 +57,12 @@ describe("public pages", () => {
     for (const pattern of banned) {
       expect(publicCopy, pattern.source).not.toMatch(pattern);
     }
+    const copyWithoutAbout = pages
+      .filter((path) => !path.endsWith("/about/index.html"))
+      .map((path) => readFileSync(path, "utf8").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ""))
+      .join("\n");
+    expect(copyWithoutAbout).not.toMatch(/Aivora/i);
+    expect(copyWithoutAbout).not.toMatch(/amazon/i);
   });
 
   it("point the height note at the council and the Planning Portal", () => {
@@ -80,7 +86,7 @@ describe("public pages", () => {
     }
     expect(publicCopy).not.toMatch(/panelbay\.vercel\.app/);
     expect(publicCopy).not.toMatch(/https:\/\/panelbay\.co\.uk/);
-    expect(publicCopy).not.toMatch(/@/);
+    expect(publicCopy.split("vora+panelbay@mail.grokbot.com").join("")).not.toMatch(/@/);
     expect(readFileSync(join(root, "index.html"), "utf8")).toContain(
       '<link rel="canonical" href="https://www.panelbay.co.uk/">',
     );
@@ -125,8 +131,12 @@ describe("public pages", () => {
     expect(privacy).toContain("Vercel Web Analytics and Speed Insights");
     expect(privacy).toContain("Google Analytics only loads if you click Accept");
     const contact = readFileSync(join(root, "contact/index.html"), "utf8");
-    expect(contact).toContain("no inbox on this preview");
+    expect(contact).toContain("mailto:vora+panelbay@mail.grokbot.com");
+    expect(contact).not.toContain("no inbox on this preview");
     expect(contact).toContain("does not take accounts");
+    const about = readFileSync(join(root, "about/index.html"), "utf8");
+    expect(about).toContain("run by Aivora Digital");
+    expect(about).toContain("affiliate link");
     const posts = readFileSync(join(root, "posts/index.html"), "utf8");
     expect(posts).toContain("1.8 m high");
     expect(posts).not.toContain("1.8 m panel");

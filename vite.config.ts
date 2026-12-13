@@ -40,6 +40,7 @@ export default defineConfig({
         height: resolve(root, "height/index.html"),
         privacy: resolve(root, "privacy/index.html"),
         contact: resolve(root, "contact/index.html"),
+        about: resolve(root, "about/index.html"),
         closeboard: resolve(root, "closeboard/index.html"),
         cost: resolve(root, "fence-cost/index.html"),
       },

@@ -11,5 +11,6 @@ Panel Bay is a UK fence tally for one run. The tally runs in the browser, with n
 
 ## About
 
+- [About](https://www.panelbay.co.uk/about/)
 - [Privacy](https://www.panelbay.co.uk/privacy/)
 - [Contact](https://www.panelbay.co.uk/contact/)
